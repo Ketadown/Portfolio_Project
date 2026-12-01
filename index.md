@@ -1,10 +1,10 @@
-# 👋 À propos de moi
+# À propos de moi
 
 Bienvenue sur mon portfolio professionnel réalisé dans le cadre du **BTS Services Informatiques aux Organisations (BTS SIO)**.
 
 ---
 
-## 🎯 Qui suis-je ?
+## Qui suis-je ?
 
 Je m'appelle **[Votre Prénom NOM]**, étudiant(e) en **BTS SIO** — option **[SISR / SLAM]** au sein de **[Nom de votre établissement]**.
 
@@ -12,7 +12,7 @@ Passionné(e) par l'informatique, **[l'administration des systèmes et réseaux 
 
 ---
 
-## 🎓 Mon Parcours Académique
+## Parcours académique
 
 * **2024 – 2026 : BTS SIO (Option [SISR / SLAM])** — *[Nom de l'établissement, Ville]*
   * Administration des systèmes et réseaux, gestion de parc, développement et cybersécurité.
@@ -21,21 +21,21 @@ Passionné(e) par l'informatique, **[l'administration des systèmes et réseaux 
 
 ---
 
-## 💼 Expériences Professionnelles & Stages
+## Expériences professionnelles et stages
 
-### 🏢 Stage de 2e année — *[Nom de l'entreprise]* *(À venir / Dates)*
+### Stage de 2e année — *[Nom de l'entreprise]* *(À venir / Dates)*
 * **Missions principales :**
   * *[Exemple : Mise en place d'une infrastructure réseau segmentée / Développement d'un module métier]*
   * *[Lien vers la fiche de réalisation correspondante]*
 
-### 🏢 Stage de 1re année — *Clinique Sainte-Anne (Montpellier)* *(Mai 2025)*
+### Stage de 1re année — *Clinique Sainte-Anne (Montpellier)* *(Mai 2025)*
 * **Missions principales :**
   * Automatisation du déploiement de l'agent GLPI par GPO Active Directory et remontée d'inventaire.
-  * 👉 Voir la réalisation : [Déploiement d'un agent GLPI](./realisations/gestion_de_parc/fiche_glpi.html)
+  * Voir la réalisation : [Déploiement d'un agent GLPI](./realisations/gestion_de_parc/fiche_glpi.html)
 
 ---
 
-## 🚀 Projet Professionnel
+## Projet professionnel
 
 À l'issue de mon BTS SIO, je souhaite :
 * **Poursuite d'études :** Intégrer une **Licence Professionnelle / un Bachelor** en *[Administrateur Systèmes, Réseaux et Sécurité / Conception et Développement d'Applications]* afin d'approfondir mes compétences.
@@ -43,9 +43,9 @@ Passionné(e) par l'informatique, **[l'administration des systèmes et réseaux 
 
 ---
 
-## 📬 Me Contacter & Liens Utiles
+## Contact et liens utiles
 
-* 📄 **CV en ligne :** [Consulter mon CV](https://votre-lien-cv.fr) *(remplacez par l'URL de votre CV ou un fichier `./cv.pdf`)*
-* 💼 **LinkedIn :** [linkedin.com/in/votre-profil](https://www.linkedin.com/)
-* 💻 **GitHub :** [github.com/lynjadev](https://github.com/lynjadev)
-* ✉️ **Email :** [votre.email@exemple.fr](mailto:votre.email@exemple.fr)
+* **CV en ligne :** [Consulter mon CV](https://votre-lien-cv.fr) *(remplacez par l'URL de votre CV ou un fichier `./cv.pdf`)*
+* **LinkedIn :** [linkedin.com/in/votre-profil](https://www.linkedin.com/)
+* **GitHub :** [github.com/lynjadev](https://github.com/lynjadev)
+* **Email :** [votre.email@exemple.fr](mailto:votre.email@exemple.fr)
