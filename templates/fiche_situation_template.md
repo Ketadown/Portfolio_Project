@@ -1,3 +1,11 @@
+---
+title: "Titre court de la réalisation (ex : Déploiement d'un agent GLPI)"
+bloc: "Gestion du Patrimoine Informatique (Bloc 1.1)"
+cadre: "Stage 1 / Stage 2 / Atelier / Projet — Organisation (Mois Année)"
+technologies: "OS, logiciels, outils mobilisés"
+competences: "B1.1 (...), B1.4 (...)"
+---
+
 # EXEMPLE FICHE DE SITUATION PROFESSIONNELLE — BLOC 1 (ÉPREUVE E5)
 
 ## 1. IDENTIFICATION GÉNÉRALE

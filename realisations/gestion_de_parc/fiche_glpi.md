@@ -1,3 +1,11 @@
+---
+title: "Déploiement d'un agent de supervision et inventaire GLPI"
+bloc: "Gestion du Patrimoine Informatique (Bloc 1.1)"
+cadre: "Stage de 1re année — Clinique Sainte-Anne (Mai 2025)"
+technologies: "Debian 12, GLPI 10, Active Directory (GPO), PowerShell, Windows 10/11"
+competences: "B1.1 (Patrimoine), B1.4 (Mode projet), B1.5 (Mise à disposition de services)"
+---
+
 # EXEMPLE DE FICHE DE SITUATION PROFESSIONNELLE COMPLÉTÉE — BLOC 1 (ÉPREUVE E5)
 
 ## 1. IDENTIFICATION GÉNÉRALE

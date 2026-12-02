@@ -47,9 +47,36 @@ Le tableau de synthèse est le document d'examen officiel (format `.xlsx`) exig�
 **Votre routine de suivi :**
 1. **Téléchargement :** Récupérez la dernière version du modèle `Annexe 8-1` dans l'archive officielle du Réseau CERTA (lien en haut de ce document). 
 2. **Stockage administratif :** Sauvegardez ce fichier hors de ce dépôt Git (sur votre espace réseau étudiant ou votre cloud personnel). Ne commitez jamais de fichier `.xlsx` dans Git.
-3. **Mise à jour continue :** À chaque fois que vous passez un savoir de `~~barré~~` à **validé** dans votre `dashboard.md`, ouvrez votre fichier Excel. Ajoutez une ligne pour le TP ou le stage concerné, et cochez les savoirs correspondants (S1 à S18).
+3. **Mise à jour continue :** À chaque fois que vous passez un savoir de `~~barré~~` à **validé** dans votre [competences_acquises.md](./competences_acquises.md), ouvrez votre fichier Excel. Ajoutez une ligne pour le TP ou le stage concerné, et cochez les savoirs correspondants (S1 à S18).
 
 🚨 **Point de vigilance :** L'absence ou la non-conformité de ce tableau lors du dépôt officiel de votre dossier en fin de deuxième année entraîne une pénalité automatique de 2 points sur la note finale de l'épreuve E5.
+
+---
+
+## 🌐 Publier et Tester son Portfolio en Local (GitHub Pages & Docker)
+
+Ce dépôt est préconfiguré avec **Jekyll** ([_config.yml](./_config.yml), [Gemfile](./Gemfile) et [_layouts/default.html](./_layouts/default.html)) pour transformer automatiquement vos fichiers Markdown en site web avec barre de navigation.
+
+### 1. Tester et valider votre site en local avant de committer (avec Docker)
+Pour vérifier le rendu de vos pages et le bon fonctionnement de vos liens **sans avoir besoin de committer ni de pousser sur GitHub**, lancez la commande suivante à la racine de votre dépôt :
+
+* **Sur Linux / macOS / PowerShell (Windows) :**
+  ```bash
+  docker run --rm -it -p 4000:4000 -v "$PWD:/site" bretfisher/jekyll-serve
+  ```
+* **Sur Windows (Invite de commandes `cmd`) :**
+  ```cmd
+  docker run --rm -it -p 4000:4000 -v "%cd%:/site" bretfisher/jekyll-serve
+  ```
+
+Ouvrez ensuite **`http://localhost:4000`** dans votre navigateur : chaque modification enregistrée dans vos fichiers `.md` recharge automatiquement la page locale.
+
+### 2. Activer la publication en ligne sur GitHub Pages
+1. Sur votre dépôt GitHub, cliquez sur l'onglet **Settings** > menu **Pages** (à gauche).
+2. Sous **Build and deployment** > **Source**, laissez **Deploy from a branch**.
+3. Sélectionnez la branche **`main`** et le dossier **`/ (root)`**, puis cliquez sur **Save**.
+4. Votre portfolio est alors accessible publiquement à l'adresse : `https://<votre-pseudo>.github.io/btssio/`.
+5. **Garantie de secours pour le jour de l'épreuve E5 :** En cas de coupure réseau le jour de l'oral (pénalité de -10 points si le portfolio est inaccessible), vous pouvez lancer votre conteneur Docker en local sur votre poste de présentation pour afficher votre portfolio hors-ligne !
 ---
 ## 🛠️ Modalités d'évaluation certificative
 

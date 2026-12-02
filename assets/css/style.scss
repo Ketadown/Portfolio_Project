@@ -1,0 +1,780 @@
+---
+---
+
+/* ==========================================================================
+   Charte graphique « Exécutif Monochrome » 
+   Blanc pur, noir profond, mise en page 2 colonnes à filet vertical fin,
+   titres MAJUSCULES soulignés d'un filet noir épais (2.5px), zéro surcharge.
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', monospace;
+
+  /* Palette 100 % monochrome haute rigueur */
+  --bg: #FFFFFF;
+  --bg-subtle: #F9F9F9;
+  --ink: #111111;
+  --text: #222222;
+  --muted: #595959;
+  --rule-heavy: #111111;
+  --rule-light: #D8D8D8;
+  --rule-faint: #EAEAEA;
+}
+
+/* ---------- Base & Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #E5E5E5;
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.45rem 0.9rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* ---------- Barre mobile (< 860px) ---------- */
+.mobile-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 2px solid var(--rule-heavy);
+}
+
+.mobile-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  gap: 1rem;
+}
+
+.mobile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.mobile-monogram {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--rule-light);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.mobile-monogram img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mobile-menu {
+  position: relative;
+}
+
+.mobile-menu summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-drawer {
+  position: absolute;
+  right: 0;
+  margin-top: 0.5rem;
+  width: 15rem;
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+  padding: 0.5rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.1);
+}
+
+.mobile-drawer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-drawer a {
+  display: block;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-faint);
+}
+
+.mobile-drawer li:last-child a {
+  border-bottom: 0;
+}
+
+.mobile-drawer a[aria-current='page'] {
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+@media (min-width: 860px) {
+  .mobile-topbar {
+    display: none;
+  }
+}
+
+/* ---------- Structure 2 colonnes asymétrique (esprit CV exécutif) ---------- */
+.cv-shell {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.25rem 3.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 860px) {
+  .cv-shell {
+    padding: 3rem 2.25rem 4rem;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    gap: 0;
+    align-items: start;
+  }
+}
+
+/* ---------- Colonne latérale gauche (Sidebar CV) ---------- */
+.cv-sidebar {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .cv-sidebar {
+    display: block;
+    position: sticky;
+    top: 2.5rem;
+    padding-right: 2rem;
+    border-right: 1px solid var(--rule-light);
+  }
+}
+
+.cv-avatar-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.85rem;
+}
+
+.cv-avatar {
+  display: block;
+  width: 8.75rem;
+  height: 8.75rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--rule-light);
+  background: var(--bg);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.cv-avatar:hover {
+  border-color: var(--ink);
+  transform: scale(1.02);
+}
+
+.cv-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sidebar-block {
+  margin-bottom: 2rem;
+}
+
+.sidebar-block:last-child {
+  margin-bottom: 0;
+}
+
+/* Titre de section signature : MAJUSCULES GRAS + filet noir épais 2.5px */
+.sidebar-heading {
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 2.5px solid var(--rule-heavy);
+}
+
+/* Navigation verticale avec pictos monochromes noirs */
+.sidebar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-nav li {
+  margin-bottom: 0.25rem;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.45rem 0.35rem;
+  color: var(--text);
+  text-decoration: none;
+  border-left: 2.5px solid transparent;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+
+.sidebar-nav a:hover {
+  background: var(--bg-subtle);
+  border-left-color: var(--rule-light);
+}
+
+.sidebar-nav a[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 700;
+  border-left-color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.sidebar-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  color: var(--ink);
+}
+
+.sidebar-nav-label {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sidebar-nav-desc {
+  display: block;
+  font-size: 0.77rem;
+  line-height: 1.35;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+/* Liste « Repères » style Compétences du CV (centré + filet gris fin dessous) */
+.sidebar-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sidebar-pills li,
+.sidebar-pills a {
+  display: block;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.28rem 0.2rem 0.35rem;
+  border-bottom: 1px solid #BDBDBD;
+  transition: border-color 0.12s;
+}
+
+.sidebar-pills a:hover {
+  border-bottom-color: var(--ink);
+  font-weight: 600;
+}
+
+/* Barre de niveau discrète (rappel visuel de la section LANGUES du CV) */
+.sidebar-meter {
+  margin-top: 0.75rem;
+}
+
+.sidebar-meter-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.sidebar-meter-row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sidebar-meter-row span {
+  color: var(--muted);
+}
+
+.sidebar-meter-bar {
+  height: 3px;
+  background: var(--rule-light);
+  width: 100%;
+}
+
+.sidebar-meter-fill {
+  height: 100%;
+  background: var(--ink);
+}
+
+/* ---------- Colonne principale droite ---------- */
+.cv-main {
+  min-width: 0;
+}
+
+@media (min-width: 860px) {
+  .cv-main {
+    padding-left: 2.5rem;
+  }
+}
+
+/* En-tête identitaire (style Étienne Noël / Architecte solution senior) */
+.cv-header {
+  margin-bottom: 2.1rem;
+}
+
+.cv-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.6vw, 2.4rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.cv-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 1.06rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.cv-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.cv-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.cv-meta-item svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--ink);
+  flex: none;
+}
+
+.cv-meta-item a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-light);
+  text-underline-offset: 3px;
+}
+
+.cv-meta-item a:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* Mots-clés / Technologies soulignés d'un filet fin (comme la colonne COMPÉTENCES du CV) */
+.cv-skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.95rem;
+  margin-top: 1.15rem;
+}
+
+.cv-skill,
+.tag,
+.chip-tool {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 0.15rem 0.1rem 0.25rem;
+  border-bottom: 1px solid #BDBDBD;
+}
+
+/* ---------- Contenu Markdown (.prose-cv) ---------- */
+.prose-cv > :first-child {
+  margin-top: 0;
+}
+
+/* H1 dans le corps (souvent redondant avec cv-title) : sobre et net */
+.prose-cv h1 {
+  font-size: 1.18rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2.5px solid var(--rule-heavy);
+}
+
+/* H2 : Signature visuelle du CV — MAJUSCULES GRAS + filet noir 2.5px */
+.prose-cv h2 {
+  font-size: 1.04rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 2.15rem 0 0.85rem;
+  padding-bottom: 0.32rem;
+  border-bottom: 2.5px solid var(--rule-heavy);
+}
+
+/* H3 : Titre de poste / rubrique (noir gras net, sans filet) */
+.prose-cv h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1.35rem 0 0.35rem;
+}
+
+.prose-cv h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 1.1rem 0 0.3rem;
+}
+
+.prose-cv p {
+  margin: 0 0 0.9rem;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.prose-cv strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.prose-cv em {
+  color: var(--text);
+}
+
+.prose-cv del {
+  color: var(--muted);
+}
+
+/* Liens sobres en noir profond souligné */
+.prose-cv a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #9A9A9A;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.12s;
+}
+
+.prose-cv a:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* Séparateurs discrets (les H2 portent déjà le filet noir épais) */
+.prose-cv hr {
+  border: 0;
+  border-top: 1px solid var(--rule-faint);
+  margin: 1.65rem 0;
+}
+
+/* Listes denses et propres (puces noires rondes) */
+.prose-cv ul,
+.prose-cv ol {
+  margin: 0 0 1rem;
+  padding-left: 1.3rem;
+  font-size: 0.95rem;
+}
+
+.prose-cv li {
+  margin-bottom: 0.38rem;
+}
+
+.prose-cv li::marker {
+  color: var(--ink);
+}
+
+.prose-cv li > ul,
+.prose-cv li > ol {
+  margin-top: 0.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.prose-cv input[type='checkbox'] {
+  accent-color: var(--ink);
+  width: 0.92rem;
+  height: 0.92rem;
+  vertical-align: -0.13rem;
+  margin-right: 0.35rem;
+}
+
+/* Citations / encarts méthodologiques */
+.prose-cv blockquote {
+  margin: 1.25rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--ink);
+  color: var(--text);
+  font-size: 0.93rem;
+}
+
+.prose-cv blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Code inline & blocs de code sobres */
+.prose-cv code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+
+.prose-cv :not(pre) > code {
+  background: #F3F3F3;
+  border: 1px solid #E0E0E0;
+  color: var(--ink);
+  padding: 0.08rem 0.34rem;
+  border-radius: 2px;
+}
+
+.prose-cv pre {
+  margin: 1.2rem 0;
+  padding: 0.95rem 1.1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--rule-light);
+  border-left: 3px solid var(--ink);
+  overflow-x: auto;
+  line-height: 1.55;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.prose-cv pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+/* Tableaux style rapport d'audit / dossier exécutif */
+.prose-cv table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.35rem 0;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.prose-cv th,
+.prose-cv td {
+  border-bottom: 1px solid var(--rule-light);
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-cv th {
+  font-size: 0.79rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--bg-subtle);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.prose-cv img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.35rem auto;
+  border: 1px solid var(--rule-light);
+}
+
+/* Cartes sobres réutilisables */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--rule-light);
+  padding: 1.15rem 1.25rem;
+}
+
+.card-link {
+  transition: border-color 0.12s, background-color 0.12s;
+}
+
+.card-link:hover {
+  border-color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+/* ---------- Pied de page minimaliste centré (rappel pagination CV) ---------- */
+.site-footer {
+  border-top: 1px solid var(--rule-light);
+  padding: 1.15rem 1.25rem 1.5rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.site-footer a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-light);
+  text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* ---------- Impression & export PDF ---------- */
+@media print {
+  @page {
+    margin: 13mm 14mm;
+  }
+
+  html {
+    font-size: 10.5pt;
+  }
+
+  .mobile-topbar,
+  .skip-link,
+  .site-footer {
+    display: none !important;
+  }
+
+  .cv-shell {
+    max-width: none;
+    padding: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .cv-sidebar {
+    display: none !important;
+  }
+
+  .cv-main {
+    padding-left: 0;
+  }
+
+  .prose-cv pre,
+  .prose-cv table,
+  .prose-cv blockquote,
+  .prose-cv img {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .prose-cv a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.82em;
+    color: #595959;
+    word-break: break-all;
+  }
+}
